@@ -57,6 +57,7 @@
 
   function defaultState() {
     return {
+      schemaVersion: 2,
       theme: 'light',
       activeGroupId: 'grp_room204',
       activeUser: 'Aman',
@@ -81,6 +82,47 @@
     };
   }
 
+  function migrateMemberNames(state) {
+    if ((state.schemaVersion || 1) >= 2) return false;
+    const renameMap = { Riya: 'Mouli', Neha: 'Rohan' };
+    const mapName = function (name) { return renameMap[name] || name; };
+
+    state.activeUser = mapName(state.activeUser);
+    state.groups.forEach(function (g) {
+      if (!Array.isArray(g.members)) return;
+      const seen = new Set();
+      const updated = [];
+      g.members.forEach(function (m) {
+        const next = mapName(m);
+        if (!seen.has(next)) {
+          seen.add(next);
+          updated.push(next);
+        }
+      });
+      g.members = updated;
+    });
+    state.expenses.forEach(function (exp) {
+      exp.payer = mapName(exp.payer);
+      if (Array.isArray(exp.splitBetween)) {
+        exp.splitBetween = exp.splitBetween.map(mapName);
+      }
+      if (exp.shares && typeof exp.shares === 'object') {
+        const nextShares = {};
+        Object.keys(exp.shares).forEach(function (member) {
+          const next = mapName(member);
+          nextShares[next] = fromPaise(toPaise((nextShares[next] || 0) + Number(exp.shares[member] || 0)));
+        });
+        exp.shares = nextShares;
+      }
+    });
+    state.settlements.forEach(function (stl) {
+      stl.from = mapName(stl.from);
+      stl.to = mapName(stl.to);
+    });
+    state.schemaVersion = 2;
+    return true;
+  }
+
   function loadDB() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -91,6 +133,13 @@
           parsed.settlements = Array.isArray(parsed.settlements) ? parsed.settlements : [];
           parsed.budgets = parsed.budgets || defaultState().budgets;
           parsed.theme = parsed.theme === 'dark' ? 'dark' : 'light';
+          if (migrateMemberNames(parsed)) {
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            } catch (saveErr) {
+              console.warn('SplitMate: unable to persist migrated state', saveErr);
+            }
+          }
           return parsed;
         }
       }
