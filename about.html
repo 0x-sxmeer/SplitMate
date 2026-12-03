@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About SplitMate team, how-to-use guide and offline storage">
+  <title>About · SplitMate</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span>SplitMate</span>
+      </a>
+
+      <nav id="mainNav" class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" data-page="dashboard">Dashboard</a>
+        <a href="groups.html" data-page="groups">Groups</a>
+        <a href="add-expense.html" data-page="add">Add Expense</a>
+        <a href="balances.html" data-page="balances">Settle Up</a>
+        <a href="budget.html" data-page="budget">Budget</a>
+        <a href="history.html" data-page="history">History</a>
+        <a href="about.html" data-page="about">About</a>
+      </nav>
+
+      <div class="header-controls">
+        <select id="headerGroupSelect" class="header-select" aria-label="Active group"></select>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+        <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="context-bar">
+    <div class="context-bar-inner">
+      <div class="context-group">
+        <label for="activeUserSelect">Viewing as:</label>
+        <select id="activeUserSelect" aria-label="Current user perspective"></select>
+      </div>
+      <span>100% Offline &amp; Local Storage · No Account Required</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <div class="page-header">
+      <div>
+        <h1>About SplitMate &amp; User Guide</h1>
+        <p class="page-subtitle">Built for Bennett University Web Development Course (2026FSWD100) using pure HTML5, CSS3 &amp; JavaScript.</p>
+      </div>
+    </div>
+
+    <section class="card" style="margin-bottom:1.1rem">
+      <h2 class="section-title">How to Use SplitMate</h2>
+      <ol class="steps-list">
+        <li><strong>Create or Pick a Group:</strong> Visit <em>Groups</em> to set up your hostel room (e.g., "Room 204") or trip squad with at least 2 members.</li>
+        <li><strong>Log Shared Bills:</strong> Open <em>Add Expense</em>, enter the amount and payer, and choose either <strong>Equal Split</strong> (auto-rounded to the exact paisa) or <strong>Custom Amounts</strong>.</li>
+        <li><strong>Settle Up in Fewest Payments:</strong> Open <em>Settle Up</em> to let the greedy matching algorithm collapse overlapping debts, copy a WhatsApp reminder, and click <strong>Mark Paid</strong> once settled.</li>
+        <li><strong>Watch Your Pocket Money:</strong> Open <em>Budget</em> to set monthly category limits and inspect the interactive spending chart.</li>
+        <li><strong>Search &amp; Export:</strong> Use <em>History</em> to search/filter past expenses, edit mistakes, or download a CSV sheet.</li>
+      </ol>
+    </section>
+
+    <section style="margin-bottom:1.1rem">
+      <h2 class="section-title">Project Team &amp; Module Ownership</h2>
+      <div class="team-grid">
+        <article class="card">
+          <strong>Student 1 (Project Lead)</strong>
+          <p class="muted" style="margin:.25rem 0 .4rem;font-size:.86rem">Enrollment No.: [Enrollment ID]</p>
+          <p style="margin:0;font-size:.9rem">Dashboard KPIs, shared responsive layout, navigation drawer, CSS design tokens, dark mode &amp; About page.</p>
+        </article>
+        <article class="card">
+          <strong>Student 2</strong>
+          <p class="muted" style="margin:.25rem 0 .4rem;font-size:.86rem">Enrollment No.: [Enrollment ID]</p>
+          <p style="margin:0;font-size:.9rem">Groups &amp; member CRUD, Add/Edit Expense form, Equal/Custom split modes &amp; input validation.</p>
+        </article>
+        <article class="card">
+          <strong>Student 3</strong>
+          <p class="muted" style="margin:.25rem 0 .4rem;font-size:.86rem">Enrollment No.: [Enrollment ID]</p>
+          <p style="margin:0;font-size:.9rem">Net balance engine, greedy minimum-cash-flow settle-up algorithm, WhatsApp nudges &amp; settlement log.</p>
+        </article>
+        <article class="card">
+          <strong>Student 4</strong>
+          <p class="muted" style="margin:.25rem 0 .4rem;font-size:.86rem">Enrollment No.: [Enrollment ID]</p>
+          <p style="margin:0;font-size:.9rem">Monthly budget tracker, HTML5 Canvas chart, History search/filter/sort &amp; CSV/Text export.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Privacy, Offline Storage &amp; Demo Controls</h2>
+      <p class="muted" style="margin-top:0">SplitMate runs 100% inside your browser using <code>localStorage</code>. No financial records leave your device, no sign-up is needed, and there are zero daily expense caps.</p>
+      <div class="btn-row">
+        <button type="button" id="aboutDemoBtn" class="btn">Load Sample Hostel Data</button>
+        <button type="button" id="aboutBackupBtn" class="btn btn-secondary">Download JSON Backup</button>
+        <button type="button" id="aboutResetBtn" class="btn btn-danger-ghost">Reset All Data</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SplitMate</strong> — Shared Expense &amp; Budget Manager for Hostel &amp; Student Life</p>
+    <p>Web Development Mini-Project (2026FSWD100) · School of CSET, Bennett University</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>

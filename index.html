@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SplitMate hostel shared expense and budget dashboard">
+  <title>Dashboard · SplitMate</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span>SplitMate</span>
+      </a>
+
+      <nav id="mainNav" class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" data-page="dashboard">Dashboard</a>
+        <a href="groups.html" data-page="groups">Groups</a>
+        <a href="add-expense.html" data-page="add">Add Expense</a>
+        <a href="balances.html" data-page="balances">Settle Up</a>
+        <a href="budget.html" data-page="budget">Budget</a>
+        <a href="history.html" data-page="history">History</a>
+        <a href="about.html" data-page="about">About</a>
+      </nav>
+
+      <div class="header-controls">
+        <select id="headerGroupSelect" class="header-select" aria-label="Active group"></select>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+        <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="context-bar">
+    <div class="context-bar-inner">
+      <div class="context-group">
+        <label for="activeUserSelect">Viewing as:</label>
+        <select id="activeUserSelect" aria-label="Current user perspective"></select>
+      </div>
+      <span>100% Offline &amp; Local Storage · No Account Required</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <div class="page-header">
+      <div>
+        <h1><span id="dashGroupName">Room 204</span> · Dashboard</h1>
+        <p class="page-subtitle">Track shared hostel costs, see who owes what, and guard your monthly pocket money.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="loadDemoBtn" class="btn btn-secondary">Load Demo Data</button>
+        <a href="add-expense.html" class="btn">+ Add Expense</a>
+      </div>
+    </div>
+
+    <section class="kpi-grid" aria-label="Key Financial Metrics">
+      <article class="card kpi-card">
+        <span class="kpi-label">Group Total Spent</span>
+        <span class="kpi-value" id="kpiTotalSpent">₹0</span>
+        <span class="kpi-note" id="kpiExpenseCount">0 expenses</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Your Net Position</span>
+        <span class="kpi-value" id="kpiMyBalance">₹0</span>
+        <span class="kpi-note" id="kpiMyBalanceNote">All settled</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Top Spend Category</span>
+        <span class="kpi-value" id="kpiTopCat">—</span>
+        <span class="kpi-note" id="kpiTopCatNote">No category spend yet</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Minimal Transfers</span>
+        <span class="kpi-value" id="kpiPendingTransfers">0</span>
+        <span class="kpi-note" id="kpiBudgetPct">0% of monthly budget used</span>
+      </article>
+    </section>
+
+    <div class="panel-grid two-col">
+      <section>
+        <div class="section-title">
+          <span>Recent Activity</span>
+          <a href="history.html" style="font-size:.88rem">View all →</a>
+        </div>
+        <div id="recentActivityList"></div>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <span>Quick Settle-Up Plan</span>
+          <a href="balances.html" style="font-size:.88rem">Settle now →</a>
+        </div>
+        <div id="settlePreview"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SplitMate</strong> — Shared Expense &amp; Budget Manager for Hostel &amp; Student Life</p>
+    <p>Web Development Mini-Project (2026FSWD100) · School of CSET, Bennett University</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

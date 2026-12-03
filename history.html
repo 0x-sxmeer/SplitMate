@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search, filter, edit and export shared expenses">
+  <title>Expense History · SplitMate</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span>SplitMate</span>
+      </a>
+
+      <nav id="mainNav" class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" data-page="dashboard">Dashboard</a>
+        <a href="groups.html" data-page="groups">Groups</a>
+        <a href="add-expense.html" data-page="add">Add Expense</a>
+        <a href="balances.html" data-page="balances">Settle Up</a>
+        <a href="budget.html" data-page="budget">Budget</a>
+        <a href="history.html" data-page="history">History</a>
+        <a href="about.html" data-page="about">About</a>
+      </nav>
+
+      <div class="header-controls">
+        <select id="headerGroupSelect" class="header-select" aria-label="Active group"></select>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+        <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="context-bar">
+    <div class="context-bar-inner">
+      <div class="context-group">
+        <label for="activeUserSelect">Viewing as:</label>
+        <select id="activeUserSelect" aria-label="Current user perspective"></select>
+      </div>
+      <span>100% Offline &amp; Local Storage · No Account Required</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <div class="page-header">
+      <div>
+        <h1>Expense History</h1>
+        <p class="page-subtitle">Search, filter by category or date, edit entries, or export records for Excel &amp; WhatsApp.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="exportCsvBtn" class="btn btn-secondary">Export CSV</button>
+        <button type="button" id="exportTxtBtn" class="btn btn-secondary">Export Text</button>
+        <a href="add-expense.html" class="btn">+ Add Expense</a>
+      </div>
+    </div>
+
+    <section class="card" style="margin-bottom:1rem">
+      <div class="filter-bar">
+        <div class="field">
+          <label for="searchQuery">Search</label>
+          <input id="searchQuery" type="search" placeholder="Search by title, payer, or category...">
+        </div>
+        <div class="field">
+          <label for="filterCategory">Category</label>
+          <select id="filterCategory"></select>
+        </div>
+        <div class="field">
+          <label for="filterFromDate">From Date</label>
+          <input id="filterFromDate" type="date">
+        </div>
+        <div class="field">
+          <label for="sortOrder">Sort By</label>
+          <select id="sortOrder">
+            <option value="date_desc">Newest First</option>
+            <option value="date_asc">Oldest First</option>
+            <option value="amt_desc">Highest Amount</option>
+            <option value="amt_asc">Lowest Amount</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:space-between">
+        <span id="historyStats" class="muted" style="font-size:.88rem"></span>
+        <button type="button" id="clearFiltersBtn" class="btn btn-sm btn-secondary">Reset Filters</button>
+      </div>
+    </section>
+
+    <section id="historyList"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SplitMate</strong> — Shared Expense &amp; Budget Manager for Hostel &amp; Student Life</p>
+    <p>Web Development Mini-Project (2026FSWD100) · School of CSET, Bennett University</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

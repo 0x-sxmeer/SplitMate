@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track monthly student spending limits and category chart">
+  <title>Monthly Budget · SplitMate</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span>SplitMate</span>
+      </a>
+
+      <nav id="mainNav" class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" data-page="dashboard">Dashboard</a>
+        <a href="groups.html" data-page="groups">Groups</a>
+        <a href="add-expense.html" data-page="add">Add Expense</a>
+        <a href="balances.html" data-page="balances">Settle Up</a>
+        <a href="budget.html" data-page="budget">Budget</a>
+        <a href="history.html" data-page="history">History</a>
+        <a href="about.html" data-page="about">About</a>
+      </nav>
+
+      <div class="header-controls">
+        <select id="headerGroupSelect" class="header-select" aria-label="Active group"></select>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+        <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="context-bar">
+    <div class="context-bar-inner">
+      <div class="context-group">
+        <label for="activeUserSelect">Viewing as:</label>
+        <select id="activeUserSelect" aria-label="Current user perspective"></select>
+      </div>
+      <span>100% Offline &amp; Local Storage · No Account Required</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <div class="page-header">
+      <div>
+        <h1>Monthly Budget Tracker</h1>
+        <p class="page-subtitle">Set monthly limits per category. Progress bars shift green → amber (70%) → red (90%+).</p>
+      </div>
+      <div class="field" style="min-width:170px">
+        <label for="budgetMonth">Select Month</label>
+        <input id="budgetMonth" type="month">
+      </div>
+    </div>
+
+    <section class="card" style="margin-bottom:1.25rem">
+      <p id="budgetSummaryText" style="margin:0 0 1rem;font-size:.96rem"></p>
+      <div class="chart-wrap">
+        <div class="canvas-box">
+          <canvas id="spendChart" aria-label="Monthly spending by category chart" role="img"></canvas>
+        </div>
+        <ul id="chartLegend" class="chart-legend"></ul>
+      </div>
+    </section>
+
+    <form id="budgetForm">
+      <div id="budgetCards" class="budget-grid"></div>
+      <div class="btn-row" style="margin-top:1.1rem">
+        <button type="submit" class="btn">Save Monthly Limits</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SplitMate</strong> — Shared Expense &amp; Budget Manager for Hostel &amp; Student Life</p>
+    <p>Web Development Mini-Project (2026FSWD100) · School of CSET, Bennett University</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/budget.js"></script>
+</body>
+</html>

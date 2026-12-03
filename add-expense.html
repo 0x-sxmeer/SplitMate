@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Add and split shared expenses equally or by custom amounts">
+  <title>Add Expense · SplitMate</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span>SplitMate</span>
+      </a>
+
+      <nav id="mainNav" class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" data-page="dashboard">Dashboard</a>
+        <a href="groups.html" data-page="groups">Groups</a>
+        <a href="add-expense.html" data-page="add">Add Expense</a>
+        <a href="balances.html" data-page="balances">Settle Up</a>
+        <a href="budget.html" data-page="budget">Budget</a>
+        <a href="history.html" data-page="history">History</a>
+        <a href="about.html" data-page="about">About</a>
+      </nav>
+
+      <div class="header-controls">
+        <select id="headerGroupSelect" class="header-select" aria-label="Active group"></select>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+        <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="context-bar">
+    <div class="context-bar-inner">
+      <div class="context-group">
+        <label for="activeUserSelect">Viewing as:</label>
+        <select id="activeUserSelect" aria-label="Current user perspective"></select>
+      </div>
+      <span>100% Offline &amp; Local Storage · No Account Required</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <div class="page-header">
+      <div>
+        <h1 id="formHeading">Add Expense</h1>
+        <p class="page-subtitle">Split equally with paise-exact rounding or assign custom rupee amounts per person.</p>
+      </div>
+      <a href="balances.html" class="btn btn-secondary">View Balances</a>
+    </div>
+
+    <section class="card">
+      <form id="expenseForm" class="form-grid" novalidate>
+        <div class="field">
+          <label for="expTitle">Expense Description</label>
+          <input id="expTitle" name="title" type="text" maxlength="60" placeholder="e.g., Cab to Sector 62 or Late-Night Pizza">
+        </div>
+
+        <div class="field">
+          <label for="expAmount">Total Amount (₹)</label>
+          <input id="expAmount" name="amount" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00">
+        </div>
+
+        <div class="field">
+          <label for="expPayer">Paid By</label>
+          <select id="expPayer" name="payer"></select>
+        </div>
+
+        <div class="field">
+          <label for="expCategory">Category</label>
+          <select id="expCategory" name="category"></select>
+        </div>
+
+        <div class="field">
+          <label for="expDate">Date</label>
+          <input id="expDate" name="date" type="date">
+        </div>
+
+        <div class="field">
+          <label>Split Mode</label>
+          <div class="split-mode-tabs" role="tablist" aria-label="Split mode">
+            <button type="button" id="tabEqual" class="split-tab active" role="tab">Equal Split</button>
+            <button type="button" id="tabCustom" class="split-tab" role="tab">Custom Amounts</button>
+          </div>
+        </div>
+
+        <div class="field field-full">
+          <label>Participants &amp; Shares</label>
+          <div class="split-box">
+            <div id="splitContainer"></div>
+            <div class="split-summary-bar">
+              <span id="splitSummaryLeft">0 participants</span>
+              <span id="splitSummaryRight" class="muted">Enter amount</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="expError" class="form-error field-full" role="alert"></p>
+
+        <div class="field-full btn-row">
+          <button type="submit" id="submitBtn" class="btn">Save Expense</button>
+          <a href="index.html" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SplitMate</strong> — Shared Expense &amp; Budget Manager for Hostel &amp; Student Life</p>
+    <p>Web Development Mini-Project (2026FSWD100) · School of CSET, Bennett University</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/expenses.js"></script>
+</body>
+</html>
