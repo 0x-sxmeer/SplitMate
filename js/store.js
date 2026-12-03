@@ -64,7 +64,7 @@
         {
           id: 'grp_room204',
           name: 'Room 204',
-          members: ['Aman', 'Riya', 'Kabir', 'Neha']
+          members: ['Aman', 'Mouli', 'Kabir', 'Rohan']
         }
       ],
       expenses: [],
